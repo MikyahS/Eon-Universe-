@@ -255,5 +255,53 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
+
+// SHORT FILM MESSAGE FORM
+
+const messageForm = document.querySelector(".shortfilm-page form");
+const messageModal = document.getElementById("messageModal");
+const closeMessage = document.getElementById("closeMessage");
+const messageDone = document.getElementById("messageDone");
+
+if (messageForm && messageModal) {
+
+    messageForm.addEventListener("submit", function (event) {
+
+        event.preventDefault();
+
+        messageModal.classList.add("active");
+
+        messageForm.reset();
+
+    });
+
+}
+
+function closeMessagePopup() {
+    if (messageModal) {
+        messageModal.classList.remove("active");
+    }
+}
+
+if (closeMessage) {
+    closeMessage.addEventListener("click", closeMessagePopup);
+}
+
+if (messageDone) {
+    messageDone.addEventListener("click", closeMessagePopup);
+}
+
+if (messageModal) {
+    messageModal.addEventListener("click", function (event) {
+
+        if (event.target === messageModal) {
+            closeMessagePopup();
+        }
+
+    });
+}
+
+
 });
+
 
