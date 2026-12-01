@@ -1,16 +1,18 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>EON UNIVERSE | SHORT FILM</title>
 
-    <link rel="stylesheet" href=".//CSS/style.css">
+    <link rel="stylesheet" href="CSS/style.css">
 </head>
 
 <body class="shortfilm-page">
+
+    <!-- NAVIGATION -->
 
     <header class="top-nav">
         <a href="index.html" class="logo">EON UNIVERSE</a>
@@ -23,11 +25,18 @@
         </nav>
     </header>
 
+
+    <!-- SHORT FILM -->
+
     <section class="film-screening">
 
-        <p class="film-label">EON UNIVERSE / ORIGINAL FILM</p>
+        <p class="film-label">
+            EON UNIVERSE / ORIGINAL FILM
+        </p>
 
-        <h1 class="film-title">REMEMBER MY LIFE</h1>
+        <h1 class="film-title">
+            REMEMBER MY LIFE
+        </h1>
 
         <div class="film-container">
             <video class="short-film-video" controls preload="metadata">
@@ -43,110 +52,250 @@
     </section>
 
 
-<!-- A NOTE TO SYLVIA -->
+    <!-- LEAVE A NOTE FOR SYLVIA -->
 
-<section class="contact-section">
+    <section class="contact-section">
 
-    <p class="film-label">EON UNIVERSE / CORRESPONDENCE</p>
-
-    <h2>LEAVE A NOTE FOR SYLVIA</h2>
-
-    <p class="contact-intro">
-        Every voice has a place in this universe.
-        Leave a little something for Sylvia to read.
-    </p>
-
-    <form class="artist-form" action="YOUR_FORM_ENDPOINT" method="POST">
-
-        <label for="note-name">YOUR NAME</label>
-        <input type="text" id="note-name" name="name"
-               placeholder="What should I call you?" required>
-
-        <label for="note-email">YOUR EMAIL</label>
-        <input type="email" id="note-email" name="email"
-               placeholder="Your email address">
-
-        <label for="artist-note">YOUR NOTE</label>
-        <textarea id="artist-note" name="message"
-                  placeholder="Write something for Sylvia..."
-                  rows="6" required></textarea>
-
-        <button type="submit">SEND YOUR NOTE</button>
-
-    </form>
-
-
-<!-- THANK YOU POPUP -->
-<div class="message-modal" id="messageModal">
-    <div class="message-popup">
-        <button type="button" class="message-close" id="closeMessage">
-            &times;
-        </button>
-
-        <p class="film-label">EON UNIVERSE / TRANSMISSION</p>
-
-        <h2>THANK YOU</h2>
-
-        <p>
-            Your message has been received.
-            Thank you for being a part of EON's Universe.
+        <p class="film-label">
+            EON UNIVERSE / CORRESPONDENCE
         </p>
 
-        <button type="button" id="messageDone">
-            RETURN TO SCREEN
-        </button>
+        <h2>LEAVE A NOTE FOR SYLVIA</h2>
+
+        <p class="contact-intro">
+            Every voice has a place in this universe.
+            Leave a little something for Sylvia to read.
+        </p>
+
+        <form class="artist-form">
+
+            <label for="note-name">YOUR NAME</label>
+
+            <input
+                type="text"
+                id="note-name"
+                name="name"
+                placeholder="What should I call you?"
+                required
+            >
+
+            <label for="note-email">YOUR EMAIL</label>
+
+            <input
+                type="email"
+                id="note-email"
+                name="email"
+                placeholder="Your email address"
+            >
+
+            <label for="artist-note">YOUR NOTE</label>
+
+            <textarea
+                id="artist-note"
+                name="message"
+                placeholder="Write something for Sylvia..."
+                rows="6"
+                required
+            ></textarea>
+
+            <button type="submit">
+                SEND YOUR NOTE
+            </button>
+
+        </form>
+
+    </section>
+
+
+    <!-- BECOME PART OF EON -->
+
+    <section class="collaboration-section">
+
+        <p class="film-label">
+            EON UNIVERSE / OPEN INVITATION
+        </p>
+
+        <h2>BE PART OF THE UNIVERSE</h2>
+
+        <p class="contact-intro">
+            Have a creative idea? Want to collaborate?
+            Have a song you think belongs in this universe?
+            We'd love to hear from you.
+        </p>
+
+        <form class="artist-form">
+
+            <label for="collab-name">YOUR NAME</label>
+
+            <input
+                type="text"
+                id="collab-name"
+                name="name"
+                placeholder="Your name"
+                required
+            >
+
+            <label for="collab-email">YOUR EMAIL</label>
+
+            <input
+                type="email"
+                id="collab-email"
+                name="email"
+                placeholder="Your email address"
+                required
+            >
+
+            <label for="collab-type">
+                WHAT ARE YOU INTERESTED IN?
+            </label>
+
+            <select id="collab-type" name="interest" required>
+
+                <option value="">Choose an option</option>
+
+                <option value="Creative collaboration">
+                    Creative collaboration
+                </option>
+
+                <option value="Joining the team">
+                    Joining the team
+                </option>
+
+                <option value="Music suggestion">
+                    Music suggestion
+                </option>
+
+                <option value="Visual arts">
+                    Visual arts
+                </option>
+
+                <option value="Other">
+                    Something else
+                </option>
+
+            </select>
+
+            <label for="collab-message">
+                TELL US MORE
+            </label>
+
+            <textarea
+                id="collab-message"
+                name="message"
+                placeholder="Share your ideas, suggestions, or a little about yourself..."
+                rows="6"
+                required
+            ></textarea>
+
+            <button type="submit">
+                SEND YOUR MESSAGE
+            </button>
+
+        </form>
+
+    </section>
+
+
+    <!-- THANK YOU POPUP -->
+
+    <div class="message-modal" id="messageModal">
+
+        <div class="message-popup">
+
+            <button
+                type="button"
+                class="message-close"
+                id="closeMessage"
+                aria-label="Close popup"
+            >
+                &times;
+            </button>
+
+            <p class="film-label">
+                EON UNIVERSE / TRANSMISSION
+            </p>
+
+            <h2>THANK YOU</h2>
+
+            <p>
+                Your message has been received.
+                Thank you for being a part of EON's Universe.
+            </p>
+
+            <button type="button" id="messageDone">
+                RETURN TO SCREEN
+            </button>
+
+        </div>
+
     </div>
-</div>
 
 
-</section>
+    <!-- FORM POPUP JAVASCRIPT -->
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const forms = document.querySelectorAll(".artist-form");
+
+            const messageModal = document.getElementById("messageModal");
+            const closeMessage = document.getElementById("closeMessage");
+            const messageDone = document.getElementById("messageDone");
 
 
-<!-- BECOME PART OF EON -->
+            // Show thank-you popup when either form is submitted
 
-<section class="collaboration-section">
+            forms.forEach(function (form) {
 
-    <p class="film-label">EON UNIVERSE / OPEN INVITATION</p>
+                form.addEventListener("submit", function (event) {
 
-    <h2>BE PART OF THE UNIVERSE</h2>
+                    event.preventDefault();
 
-    <p class="contact-intro">
-        Have a creative idea? Want to collaborate?
-        Have a song you think belongs in this universe?
-        We'd love to hear from you.
-    </p>
+                    messageModal.classList.add("active");
 
-    <form class="artist-form" action="YOUR_FORM_ENDPOINT" method="POST">
+                    form.reset();
 
-        <label for="collab-name">YOUR NAME</label>
-        <input type="text" id="collab-name" name="name"
-               placeholder="Your name" required>
+                });
 
-        <label for="collab-email">YOUR EMAIL</label>
-        <input type="email" id="collab-email" name="email"
-               placeholder="Your email address" required>
+            });
 
-        <label for="collab-type">WHAT ARE YOU INTERESTED IN?</label>
-        <select id="collab-type" name="interest" required>
-            <option value="">Choose an option</option>
-            <option value="Creative collaboration">Creative collaboration</option>
-            <option value="Joining the team">Joining the team</option>
-            <option value="Music suggestion">Music suggestion</option>
-            <option value="Visual arts">Visual arts</option>
-            <option value="Other">Something else</option>
-        </select>
 
-         <label for="collab-message">TELL US MORE</label>
-        <textarea id="collab-message" name="message"
-                  placeholder="Share your ideas, suggestions, or a little about yourself..."
-                  rows="6" required></textarea>
+            // Close popup
 
-        <button type="submit">SEND YOUR MESSAGE</button>
+            function closeMessagePopup() {
+                messageModal.classList.remove("active");
+            }
 
-    </form>
 
-</section>
+            closeMessage.addEventListener("click", closeMessagePopup);
 
+            messageDone.addEventListener("click", closeMessagePopup);
+
+
+            // Close when clicking outside the popup
+
+            messageModal.addEventListener("click", function (event) {
+
+                if (event.target === messageModal) {
+                    closeMessagePopup();
+                }
+
+            });
+
+
+            // Close with Escape key
+
+            document.addEventListener("keydown", function (event) {
+
+                if (event.key === "Escape") {
+                    closeMessagePopup();
+                }
+
+            });
+
+        });
+    </script>
 
 </body>
 </html>
+
