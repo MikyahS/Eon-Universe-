@@ -12,8 +12,6 @@
 
 <body class="shortfilm-page">
 
-    <!-- NAVIGATION -->
-
     <header class="top-nav">
         <a href="index.html" class="logo">EON UNIVERSE</a>
 
@@ -24,9 +22,6 @@
             <a href="shortfilm.html">SHORT FILM</a>
         </nav>
     </header>
-
-
-    <!-- SHORT FILM -->
 
     <section class="film-screening">
 
@@ -40,7 +35,7 @@
 
         <div class="film-container">
             <video class="short-film-video" controls preload="metadata">
-                <source src="videos/EonShortFilm.mp4" type="video/mp4">
+                <source src="./videos/EonShortFilm.mp4" type="video/mp4">
                 Your browser does not support this video.
             </video>
         </div>
@@ -50,9 +45,6 @@
         </p>
 
     </section>
-
-
-    <!-- LEAVE A NOTE FOR SYLVIA -->
 
     <section class="contact-section">
 
@@ -106,9 +98,6 @@
 
     </section>
 
-
-    <!-- BECOME PART OF EON -->
-
     <section class="collaboration-section">
 
         <p class="film-label">
@@ -152,26 +141,11 @@
             <select id="collab-type" name="interest" required>
 
                 <option value="">Choose an option</option>
-
-                <option value="Creative collaboration">
-                    Creative collaboration
-                </option>
-
-                <option value="Joining the team">
-                    Joining the team
-                </option>
-
-                <option value="Music suggestion">
-                    Music suggestion
-                </option>
-
-                <option value="Visual arts">
-                    Visual arts
-                </option>
-
-                <option value="Other">
-                    Something else
-                </option>
+                <option value="Creative collaboration">Creative collaboration</option>
+                <option value="Joining the team">Joining the team</option>
+                <option value="Music suggestion">Music suggestion</option>
+                <option value="Visual arts">Visual arts</option>
+                <option value="Other">Something else</option>
 
             </select>
 
@@ -194,9 +168,6 @@
         </form>
 
     </section>
-
-
-    <!-- THANK YOU POPUP -->
 
     <div class="message-modal" id="messageModal">
 
@@ -230,20 +201,13 @@
 
     </div>
 
-
-    <!-- FORM POPUP JAVASCRIPT -->
-
     <script>
         document.addEventListener("DOMContentLoaded", function () {
 
             const forms = document.querySelectorAll(".artist-form");
-
             const messageModal = document.getElementById("messageModal");
             const closeMessage = document.getElementById("closeMessage");
             const messageDone = document.getElementById("messageDone");
-
-
-            // Show thank-you popup when either form is submitted
 
             forms.forEach(function (form) {
 
@@ -259,20 +223,12 @@
 
             });
 
-
-            // Close popup
-
             function closeMessagePopup() {
                 messageModal.classList.remove("active");
             }
 
-
             closeMessage.addEventListener("click", closeMessagePopup);
-
             messageDone.addEventListener("click", closeMessagePopup);
-
-
-            // Close when clicking outside the popup
 
             messageModal.addEventListener("click", function (event) {
 
@@ -281,9 +237,6 @@
                 }
 
             });
-
-
-            // Close with Escape key
 
             document.addEventListener("keydown", function (event) {
 
@@ -298,4 +251,5 @@
 
 </body>
 </html>
+
 
