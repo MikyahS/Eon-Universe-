@@ -8,14 +8,12 @@
 
     <title>EON UNIVERSE | TICKETS</title>
 
-    <link rel="stylesheet" href=".//CSS/style.css">
+    <link rel="stylesheet" href="CSS/style.css">
 </head>
 
 <body class="ticket-page">
 
-    <!-- NAVIGATION -->
     <header class="top-nav">
-
         <a href="index.html" class="logo">EON UNIVERSE</a>
 
         <nav>
@@ -24,215 +22,151 @@
             <a href="ticket.html">TICKETS</a>
             <a href="shortfilm.html">SHORT FILM</a>
         </nav>
-
     </header>
 
 
-    <!-- TOUR FLYER -->
     <section class="tour-intro">
-
-        <!-- Replace this filename with your actual flyer filename -->
         <img
-            src=".//images/Tour Flyer.png"
+            src="images/Tour Flyer.png"
             alt="EON Universe Tour Flyer"
             class="tour-flyer"
         >
-
     </section>
 
 
-    <!-- VENUE CAROUSEL -->
     <section class="venue-section">
 
-        <p class="film-label">
-            EON UNIVERSE / LIVE EXPERIENCE
-        </p>
+        <p class="film-label">EON UNIVERSE / LIVE EXPERIENCE</p>
 
         <h1>SELECT YOUR DESTINATION</h1>
 
         <div class="main">
-
             <div class="mainBoxes">
 
-
-                <!-- BIRMINGHAM -->
                 <div class="photoBox"
-                     style="background-image: url('.//images/NinjaOne.jpg');">
+                    style="background-image: url('images/NinjaOne.jpg');">
 
                     <div class="venue-info">
-
                         <p>BIRMINGHAM, AL</p>
-
                         <h2>NINJA ONE</h2>
-
                         <span>05.26.26</span>
 
                         <button type="button" class="buy-ticket">
                             BUY A TICKET ↗
                         </button>
-
                     </div>
-
                 </div>
 
 
-                <!-- PHOENIX -->
                 <div class="photoBox"
-                     style="background-image: url('.//images/NightTech.jpg');">
+                    style="background-image: url('images/NightTech.jpg');">
 
                     <div class="venue-info">
-
                         <p>PHOENIX, AZ</p>
-
                         <h2>NIGHT TECH</h2>
-
                         <span>05.30.26</span>
 
                         <button type="button" class="buy-ticket">
                             BUY A TICKET ↗
                         </button>
-
                     </div>
-
                 </div>
 
 
-                <!-- LOS ANGELES -->
                 <div class="photoBox"
-                     style="background-image: url('.//images/ComfortLounge.jpg');">
+                    style="background-image: url('images/ComfortLounge.jpg');">
 
                     <div class="venue-info">
-
                         <p>LOS ANGELES, CA</p>
-
                         <h2>COMFORT LOUNGE</h2>
-
                         <span>06.10.26</span>
 
                         <button type="button" class="buy-ticket">
                             BUY A TICKET ↗
                         </button>
-
                     </div>
-
                 </div>
 
 
-                <!-- TRINIDAD -->
                 <div class="photoBox"
-                     style="background-image: url('.//images/FijiWaters.jpg');">
+                    style="background-image: url('images/FijiWaters.jpg');">
 
                     <div class="venue-info">
-
                         <p>TRINIDAD, CO</p>
-
                         <h2>FIJI WATERS</h2>
-
                         <span>06.24.26</span>
 
                         <button type="button" class="buy-ticket">
                             BUY A TICKET ↗
                         </button>
-
                     </div>
-
                 </div>
 
 
-                <!-- MIAMI -->
                 <div class="photoBox"
-                     style="background-image: url('.//images/StaplesCenter.jpg');">
+                    style="background-image: url('images/StaplesCenter.jpg');">
 
                     <div class="venue-info">
-
                         <p>MIAMI, FL</p>
-
                         <h2>STAPLES CENTER</h2>
-
                         <span>07.01.26</span>
 
                         <button type="button" class="buy-ticket">
                             BUY A TICKET ↗
                         </button>
-
                     </div>
-
                 </div>
 
 
-                <!-- ATLANTA -->
                 <div class="photoBox"
-                     style="background-image: url('.//images/RushPlex.jpg');">
+                    style="background-image: url('images/RushPlex.jpg');">
 
                     <div class="venue-info">
-
                         <p>ATLANTA, GA</p>
-
                         <h2>RUSH PLEX</h2>
-
                         <span>07.18.26</span>
 
                         <button type="button" class="buy-ticket">
                             BUY A TICKET ↗
                         </button>
-
                     </div>
-
                 </div>
 
 
-                <!-- KANSAS CITY -->
                 <div class="photoBox"
-                     style="background-image: url('.//images/TMobileCenter.jpg');">
+                    style="background-image: url('images/TMobileCenter.jpg');">
 
                     <div class="venue-info">
-
                         <p>KANSAS CITY, MO</p>
-
                         <h2>T-MOBILE CENTER</h2>
-
                         <span>07.30.26</span>
 
                         <button type="button" class="buy-ticket">
                             BUY A TICKET ↗
                         </button>
-
                     </div>
-
                 </div>
 
 
-                <!-- NEW YORK -->
                 <div class="photoBox"
-                     style="background-image: url('images/MadisonSqaureGarden.jpg');">
+                    style="background-image: url('images/MadisonSqaureGarden.jpg');">
 
                     <div class="venue-info">
-
                         <p>MANHATTAN, NY</p>
-
                         <h2>MADISON SQUARE GARDEN</h2>
-
                         <span>08.05.26</span>
 
                         <button type="button" class="buy-ticket">
                             BUY A TICKET ↗
                         </button>
-
                     </div>
-
                 </div>
-
 
             </div>
         </div>
 
     </section>
 
-
-
-    <!-- ================================= -->
-    <!-- TICKET RESERVATION POPUP -->
-    <!-- ================================= -->
 
     <div class="ticket-modal" id="ticketModal">
 
@@ -241,12 +175,12 @@
             <button
                 type="button"
                 class="close-ticket"
-                id="closeTicket">
+                id="closeTicket"
+            >
                 &times;
             </button>
 
 
-            <!-- RESERVATION SCREEN -->
             <div class="ticket-form" id="reservationScreen">
 
                 <p class="film-label">
@@ -257,33 +191,24 @@
 
                 <p id="selectedCity"></p>
 
-
-                <label for="ticketQuantity">
-                    TICKET QUANTITY
-                </label>
+                <label for="ticketQuantity">TICKET QUANTITY</label>
 
                 <select id="ticketQuantity">
-
                     <option value="1">1 Ticket</option>
                     <option value="2">2 Tickets</option>
                     <option value="3">3 Tickets</option>
                     <option value="4">4 Tickets</option>
                     <option value="5">5 Tickets</option>
                     <option value="6">6 Tickets</option>
-
                 </select>
 
-
-                <label for="seatNumber">
-                    SEAT NUMBER
-                </label>
+                <label for="seatNumber">SEAT NUMBER</label>
 
                 <input
                     type="text"
                     id="seatNumber"
                     placeholder="Enter your seat number"
                 >
-
 
                 <button type="button" id="purchaseTicket">
                     CONTINUE TO PURCHASE
@@ -292,8 +217,6 @@
             </div>
 
 
-
-            <!-- PAYMENT SCREEN -->
             <div class="payment-screen" id="paymentScreen">
 
                 <p class="film-label">
@@ -307,14 +230,11 @@
                 </p>
 
 
-                <!-- ORDER SUMMARY -->
                 <div class="payment-summary">
 
                     <span>YOUR DESTINATION</span>
 
-                    <h3 id="paymentVenue">
-                        SELECTED VENUE
-                    </h3>
+                    <h3 id="paymentVenue">SELECTED VENUE</h3>
 
                     <p id="paymentCity"></p>
 
@@ -323,12 +243,9 @@
                 </div>
 
 
-                <!-- CARD DETAILS -->
                 <form id="paymentForm">
 
-                    <label for="cardName">
-                        CARDHOLDER NAME
-                    </label>
+                    <label for="cardName">CARDHOLDER NAME</label>
 
                     <input
                         id="cardName"
@@ -338,10 +255,7 @@
                         required
                     >
 
-
-                    <label for="cardNumber">
-                        CARD NUMBER
-                    </label>
+                    <label for="cardNumber">CARD NUMBER</label>
 
                     <input
                         id="cardNumber"
@@ -357,10 +271,7 @@
                     <div class="payment-row">
 
                         <div>
-
-                            <label for="cardExpiry">
-                                EXPIRATION
-                            </label>
+                            <label for="cardExpiry">EXPIRATION</label>
 
                             <input
                                 id="cardExpiry"
@@ -370,15 +281,11 @@
                                 maxlength="5"
                                 required
                             >
-
                         </div>
 
 
                         <div>
-
-                            <label for="cardCvv">
-                                SECURITY CODE
-                            </label>
+                            <label for="cardCvv">SECURITY CODE</label>
 
                             <input
                                 id="cardCvv"
@@ -389,15 +296,12 @@
                                 maxlength="4"
                                 required
                             >
-
                         </div>
 
                     </div>
 
 
-                    <label for="billingZip">
-                        BILLING ZIP CODE
-                    </label>
+                    <label for="billingZip">BILLING ZIP CODE</label>
 
                     <input
                         id="billingZip"
@@ -406,7 +310,6 @@
                         autocomplete="postal-code"
                         required
                     >
-
 
                     <button type="submit" id="submitPayment">
                         SUBMIT PAYMENT
@@ -417,8 +320,6 @@
             </div>
 
 
-
-            <!-- PAYMENT CONFIRMATION -->
             <div class="payment-success" id="paymentSuccess">
 
                 <p class="film-label">
@@ -427,9 +328,7 @@
 
                 <h2>THANK YOU</h2>
 
-                <p>
-                    Your checkout demonstration is complete.
-                </p>
+                <p>Your checkout demonstration is complete.</p>
 
                 <p class="confirmation-message">
                     Your reservation is awaiting secure payment processing.
@@ -441,14 +340,11 @@
 
             </div>
 
-
         </div>
 
     </div>
 
 
-
-    <!-- JAVASCRIPT -->
     <script src="./js/script.js"></script>
 
 </body>
