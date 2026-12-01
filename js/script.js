@@ -1,18 +1,47 @@
 document.addEventListener("DOMContentLoaded", function () {
 
+    // =====================================
+    // TICKET VENUE CAROUSEL
+    // =====================================
+
     const carousel = document.querySelector(".main");
 
     if (carousel) {
 
+        // Mouse wheel scrolling
         carousel.addEventListener("wheel", function (event) {
 
-            if (Math.abs(event.deltaY) > Math.abs(event.deltaX)) {
+            // Only convert vertical wheel movement
+            // when the carousel can still scroll
+            if (Math.abs(event.deltaY) <= Math.abs(event.deltaX)) {
+                return;
+            }
+
+            const maxScroll =
+                carousel.scrollWidth - carousel.clientWidth;
+
+            const canScrollRight =
+                carousel.scrollLeft < maxScroll - 1;
+
+            const canScrollLeft =
+                carousel.scrollLeft > 1;
+
+            if (event.deltaY > 0 && canScrollRight) {
+
                 event.preventDefault();
                 carousel.scrollLeft += event.deltaY;
+
+            } else if (event.deltaY < 0 && canScrollLeft) {
+
+                event.preventDefault();
+                carousel.scrollLeft += event.deltaY;
+
             }
 
         }, { passive: false });
 
+
+        // Mouse dragging
         let isDragging = false;
         let startX = 0;
         let startingScroll = 0;
@@ -30,6 +59,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         });
 
+
         carousel.addEventListener("pointermove", function (event) {
 
             if (!isDragging) return;
@@ -40,16 +70,24 @@ document.addEventListener("DOMContentLoaded", function () {
 
         });
 
+
         function stopDragging() {
+
             isDragging = false;
             carousel.style.cursor = "grab";
+
         }
 
         carousel.addEventListener("pointerup", stopDragging);
         carousel.addEventListener("pointercancel", stopDragging);
         carousel.addEventListener("pointerleave", stopDragging);
+
     }
 
+
+    // =====================================
+    // TICKET PURCHASE POPUP
+    // =====================================
 
     const ticketModal = document.getElementById("ticketModal");
     const closeTicket = document.getElementById("closeTicket");
@@ -66,6 +104,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const finishCheckout = document.getElementById("finishCheckout");
 
 
+    // Reset checkout when opening or closing
     function resetCheckout() {
 
         if (reservationScreen) {
@@ -89,9 +128,11 @@ document.addEventListener("DOMContentLoaded", function () {
         if (seatNumber) {
             seatNumber.value = "";
         }
+
     }
 
 
+    // Open ticket popup
     document.addEventListener("click", function (event) {
 
         const button = event.target.closest(".buy-ticket");
@@ -119,8 +160,13 @@ document.addEventListener("DOMContentLoaded", function () {
         resetCheckout();
 
         ticketModal.classList.add("active");
+
     });
 
+
+    // =====================================
+    // CONTINUE TO PAYMENT
+    // =====================================
 
     if (purchaseButton) {
 
@@ -163,9 +209,15 @@ document.addEventListener("DOMContentLoaded", function () {
             if (paymentScreen) {
                 paymentScreen.classList.add("active");
             }
+
         });
+
     }
 
+
+    // =====================================
+    // PAYMENT FORM
+    // =====================================
 
     if (paymentForm) {
 
@@ -182,21 +234,31 @@ document.addEventListener("DOMContentLoaded", function () {
             }
 
         });
+
     }
 
+
+    // =====================================
+    // CLOSE TICKET POPUP
+    // =====================================
 
     function closePopup() {
 
         if (!ticketModal) return;
 
         ticketModal.classList.remove("active");
+
         resetCheckout();
+
     }
+
 
     if (closeTicket) {
         closeTicket.addEventListener("click", closePopup);
     }
 
+
+    // Click outside popup to close
     if (ticketModal) {
 
         ticketModal.addEventListener("click", function (event) {
@@ -206,28 +268,31 @@ document.addEventListener("DOMContentLoaded", function () {
             }
 
         });
+
     }
 
 
-    document.addEventListener("keydown", function (event) {
-
-        if (event.key === "Escape") {
-            closePopup();
-            closeMessagePopup();
-        }
-
-    });
-
+    // =====================================
+    // FINISH CHECKOUT
+    // =====================================
 
     if (finishCheckout) {
 
         finishCheckout.addEventListener("click", function () {
+
             closePopup();
+
         });
+
     }
 
 
-    const artistForms = document.querySelectorAll(".shortfilm-page .artist-form");
+    // =====================================
+    // SHORT FILM ARTIST FORMS
+    // =====================================
+
+    const artistForms =
+        document.querySelectorAll(".shortfilm-page .artist-form");
 
     const messageModal = document.getElementById("messageModal");
     const closeMessage = document.getElementById("closeMessage");
@@ -251,11 +316,16 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
 
+    // =====================================
+    // CLOSE MESSAGE POPUP
+    // =====================================
+
     function closeMessagePopup() {
 
         if (messageModal) {
             messageModal.classList.remove("active");
         }
+
     }
 
 
@@ -267,6 +337,7 @@ document.addEventListener("DOMContentLoaded", function () {
         messageDone.addEventListener("click", closeMessagePopup);
     }
 
+
     if (messageModal) {
 
         messageModal.addEventListener("click", function (event) {
@@ -276,9 +347,27 @@ document.addEventListener("DOMContentLoaded", function () {
             }
 
         });
+
     }
 
+
+    // =====================================
+    // ESCAPE KEY CLOSES POPUPS
+    // =====================================
+
+    document.addEventListener("keydown", function (event) {
+
+        if (event.key === "Escape") {
+
+            closePopup();
+            closeMessagePopup();
+
+        }
+
+    });
+
 });
+
 
 
 
