@@ -7,15 +7,11 @@
     --slate-blue: #647586;
 }
 
-/* GENERAL PAGE SETTINGS */
-
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
-
-/* EON ATMOSPHERIC BACKGROUND */
 
 body {
     position: relative;
@@ -62,8 +58,6 @@ body {
     font-family: Georgia, serif;
 }
 
-/* NAVIGATION */
-
 .top-nav {
     width: 100%;
     padding: 28px 5%;
@@ -98,10 +92,6 @@ body {
     color: #647586;
 }
 
-/* HERO SECTION */
-
-.hero {
-    min-height: 75vh;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -139,8 +129,6 @@ body {
     background-color: #606040;
     margin-top: 35px;
 }
-
-/* ALBUM HOMEPAGE */
 
 .album-hero {
     min-height: 90vh;
@@ -238,8 +226,6 @@ body {
     z-index: 2;
 }
 
-/* ANIMATIONS */
-
 @keyframes albumFloat {
     0%, 100% {
         transform: translateY(0);
@@ -280,8 +266,6 @@ body {
     }
 }
 
-/* MOBILE SIZING */
-
 @media (max-width: 600px) {
     .album-container {
         width: 240px;
@@ -299,8 +283,6 @@ body {
         text-align: center;
     }
 }
-
-/* EON UNIVERSE STORY */
 
 .universe-story {
     width: 85%;
@@ -325,13 +307,6 @@ body {
     font-size: 10px;
     letter-spacing: 5px;
     margin-bottom: 30px;
-}
-
-.story-intro p,
-.story-description p {
-    font-size: clamp(19px, 2vw, 25px);
-    line-height: 1.8;
-    font-weight: normal;
 }
 
 .story-description {
@@ -361,8 +336,6 @@ body {
     margin-top: 35px;
     font-size: 13px;
 }
-
-/* STORY MOBILE SIZING */
 
 @media (max-width: 600px) {
     .universe-story {
@@ -396,8 +369,6 @@ body::after {
     mix-blend-mode: multiply;
 }
 
-/* SHORT FILM PAGE */
-
 .film-screening {
     width: 85%;
     max-width: 1100px;
@@ -426,46 +397,6 @@ body::after {
     border: none;
     padding: 0;
     background: transparent;
-}
-
-.short-film-video {
-    display: block;
-    width: 100%;
-    max-height: 650px;
-    background: transparent;
-    object-fit: contain;
-}
-
-.film-caption {
-    color: #A0A080;
-    font-size: 10px;
-    letter-spacing: 4px;
-    margin-top: 25px;
-}
-
-@media (max-width: 600px) {
-    .film-screening {
-        width: 92%;
-        margin: 80px auto;
-    }
-
-    .film-title {
-        letter-spacing: 4px;
-    }
-}
-
-/* EON UNIVERSE CONTACT SECTIONS */
-
-.contact-section,
-.collaboration-section {
-    width: 85%;
-    max-width: 750px;
-    margin: 130px auto;
-    padding: 65px 45px;
-    text-align: center;
-    background: rgba(21, 21, 16, 0.45);
-    border-top: 1px solid rgba(160, 160, 128, 0.4);
-    border-bottom: 1px solid rgba(160, 160, 128, 0.4);
 }
 
 .contact-section h2,
@@ -553,19 +484,6 @@ body::after {
     color: #151510;
 }
 
-@media (max-width: 600px) {
-    .contact-section,
-    .collaboration-section {
-        width: 90%;
-        padding: 45px 22px;
-        margin: 80px auto;
-    }
-}
-
-/* SHORT FILM PAGE BACKGROUND */
-
-body.shortfilm-page {
-    background-color: #151510;
 
     background-image:
         linear-gradient(
@@ -580,13 +498,10 @@ body.shortfilm-page {
     background-attachment: fixed;
 }
 
-/* Keep navigation visible */
 body.shortfilm-page .top-nav {
     position: relative;
     z-index: 10;
 }
-
-/* WHO IS EON */
 
 .who-is-eon {
     text-align: center;
@@ -663,8 +578,6 @@ body.shortfilm-page .top-nav {
     to { transform: rotate(360deg); }
 }
 
-@media (max-width: 600px) {
-    .eon-portrait-scene {
         height: 400px;
     }
 
@@ -695,14 +608,10 @@ body.about-page {
     background-attachment: fixed;
 }
 
-/* Keep navigation above the background */
 body.about-page .top-nav {
     position: relative;
     z-index: 10;
 }
-
-
-/* SYLVIA'S PHOTO NOTES */
 
 .memory-section {
     width: 90%;
@@ -763,8 +672,6 @@ body.about-page .top-nav {
     color: #34312D;
 }
 
-.card-one {
-    transform: rotate(-3deg);
 }
 
 .card-two {
@@ -795,11 +702,6 @@ body.about-page .top-nav {
         margin: 90px auto;
     }
 }
-
-  /* TICKET PAGE */
-
- 
-/* TICKET VENUE CAROUSEL */
 
 .venue-section {
     width: 100%;
@@ -857,48 +759,6 @@ body.about-page .top-nav {
     transition: opacity 0.4s ease;
 }
 
-.photoBox:hover .venue-info {
-    opacity: 1;
-}
-
-.venue-info p {
-    color: #A0A080;
-    font-size: 10px;
-    letter-spacing: 4px;
-}
-
-.venue-info h2 {
-    color: #C0C0A0;
-    font-family: Georgia, serif;
-    font-size: 24px;
-    font-weight: normal;
-    letter-spacing: 2px;
-}
-
-.venue-info span {
-    color: #C0C0A0;
-    font-size: 10px;
-    letter-spacing: 3px;
-    border-bottom: 1px solid #A0A080;
-    padding-bottom: 8px;
-    margin-top: 12px;
-}
-
-@media (max-width: 600px) {
-    .photoBox {
-        width: 280px;
-        height: 450px;
-    }
-
-    .main {
-        height: 550px;
-    }
-}
-
-/* TOUR FLYER */
-.tour-intro {
-    width: 100%;
-    display: flex;
     justify-content: center;
     align-items: center;
     padding: 60px 20px 20px;
@@ -913,7 +773,6 @@ body.about-page .top-nav {
     object-fit: contain;
 }
 
-/* TICKET POPUP */
 .ticket-modal {
     display: none;
     position: fixed;
@@ -980,22 +839,6 @@ body.about-page .top-nav {
     letter-spacing: 3px;
 }
 
-.ticket-form select,
-.ticket-form input {
-    width: 100%;
-    padding: 14px;
-    box-sizing: border-box;
-    background: #303020;
-    border: 1px solid #606040;
-    color: #C0C0A0;
-    font-family: Georgia, serif;
-}
-
-#purchaseTicket {
-    margin-top: 15px;
-    padding: 16px;
-    background: #606040;
-    border: none;
     color: #F0F0D0;
     letter-spacing: 3px;
     cursor: pointer;
@@ -1011,7 +854,6 @@ body.about-page .top-nav {
     }
 }
 
-/* BUY TICKET BUTTON */
 .buy-ticket {
     background: rgba(96, 96, 64, 0.85);
     border: 1px solid #A0A080;
@@ -1030,8 +872,6 @@ body.about-page .top-nav {
     color: #FFFFFF;
 }
 
-
-/* PAYMENT SCREEN */
 .payment-screen,
 .payment-success {
     display: none;
@@ -1074,59 +914,6 @@ body.about-page .top-nav {
     color: #A0A080;
 }
 
-.payment-summary h3 {
-    color: #C0C0A0;
-    font-family: Georgia, serif;
-    font-weight: normal;
-    letter-spacing: 2px;
-}
-
-.payment-summary p {
-    color: #647586;
-    font-size: 11px;
-}
-
-#paymentForm {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-}
-
-#paymentForm label {
-    color: #A0A080;
-    font-size: 10px;
-    letter-spacing: 2px;
-}
-
-#paymentForm input {
-    width: 100%;
-    box-sizing: border-box;
-    padding: 14px;
-    background: #303020;
-    border: 1px solid #606040;
-    color: #C0C0A0;
-    font-family: Georgia, serif;
-}
-
-.payment-row {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 15px;
-}
-
-.payment-row > div {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-}
-
-#submitPayment,
-#finishCheckout {
-    margin-top: 20px;
-    padding: 16px;
-    background: #606040;
-    border: 1px solid #A0A080;
-    color: #C0C0A0;
     letter-spacing: 3px;
     cursor: pointer;
 }
@@ -1146,8 +933,6 @@ body.about-page .top-nav {
     line-height: 1.7;
 }
 
-
-/* TICKET PAGE BACKGROUND */
 body.ticket-page {
     background-color: #151510;
 
@@ -1164,9 +949,6 @@ body.ticket-page {
     background-attachment: fixed;
 }
 
-
-/* HORIZONTAL DESTINATION CAROUSEL */
-
 .main {
     position: relative;
     width: 100%;
@@ -1175,7 +957,6 @@ body.ticket-page {
     overflow-y: hidden;
     padding: 30px 0;
     box-sizing: border-box;
-
     scroll-snap-type: x mandatory;
     scroll-behavior: smooth;
     -webkit-overflow-scrolling: touch;
@@ -1187,7 +968,6 @@ body.ticket-page {
     cursor: grabbing;
 }
 
-/* Hide the scrollbar */
 .main::-webkit-scrollbar {
     height: 6px;
 }
@@ -1207,29 +987,12 @@ body.ticket-page {
     flex-direction: row;
     align-items: center;
     gap: 30px;
-
     width: max-content;
     height: 100%;
     padding: 0 8vw;
     box-sizing: border-box;
 }
 
-/* Destination cards */
-.photoBox {
-    position: relative;
-    flex: 0 0 380px;
-    width: 380px;
-    height: 520px;
-
-    background-size: cover;
-    background-position: center;
-    border-radius: 15px;
-    overflow: hidden;
-
-    scroll-snap-align: center;
-    cursor: pointer;
-
-    transition: transform 0.4s ease;
 }
 
 .photoBox:hover {
@@ -1237,20 +1000,16 @@ body.ticket-page {
     z-index: 2;
 }
 
-/* Venue information */
 .venue-info {
     position: absolute;
     inset: 0;
-
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
     align-items: center;
-
     padding: 30px 15px;
     box-sizing: border-box;
     text-align: center;
-
     background: linear-gradient(
         transparent 20%,
         rgba(21, 21, 16, 0.9) 100%
@@ -1276,20 +1035,14 @@ body.ticket-page {
     }
 }
 
-
-/* SHORT FILM THANK YOU POPUP */
-
 .message-modal {
     display: none;
     position: fixed;
     inset: 0;
     z-index: 9999;
-
     background: rgba(10, 10, 8, 0.85);
-
     justify-content: center;
     align-items: center;
-
     padding: 20px;
     box-sizing: border-box;
 }
@@ -1302,74 +1055,15 @@ body.ticket-page {
     position: relative;
     width: 100%;
     max-width: 500px;
-
     padding: 60px 35px;
     box-sizing: border-box;
-
     text-align: center;
-
     background: rgba(21, 21, 16, 0.95);
     border: 1px solid rgba(160, 160, 128, 0.4);
     box-shadow: 0 0 50px rgba(0, 0, 0, 0.5);
 }
 
-.message-popup h2 {
-    color: #C0C0A0;
-    font-family: Georgia, serif;
-    font-size: 40px;
-    font-weight: normal;
-    letter-spacing: 5px;
-    margin: 25px 0;
-}
-
-.message-popup p:not(.film-label) {
-    color: #A0A080;
-    font-family: Georgia, serif;
-    font-size: 15px;
-    line-height: 1.8;
-}
-
-.message-close {
-    position: absolute;
-    top: 15px;
-    right: 20px;
-
-    background: transparent;
-    border: none;
-
-    color: #C0C0A0;
-    font-size: 30px;
-    cursor: pointer;
-}
-
-#messageDone {
-    margin-top: 25px;
-    padding: 14px 25px;
-
-    background: transparent;
-    border: 1px solid #647586;
-
-    color: #C0C0A0;
-    font-size: 10px;
-    letter-spacing: 3px;
-
-    cursor: pointer;
-    transition: 0.3s;
-}
-
-#messageDone:hover {
-    background: #647586;
-    color: #151510;
-}
-
-
-/* =====================================
-   EON UNIVERSE - MOBILE RESPONSIVE
-===================================== */
-
 @media (max-width: 768px) {
-
-    /* GENERAL PAGE SETTINGS */
 
     body {
         width: 100%;
@@ -1382,14 +1076,10 @@ body.ticket-page {
         max-width: 100%;
     }
 
-
-    /* NAVIGATION */
-
     .top-nav {
         width: 100%;
         padding: 20px 15px;
         box-sizing: border-box;
-
         display: flex;
         flex-direction: column;
         align-items: center;
@@ -1413,9 +1103,6 @@ body.ticket-page {
         font-size: 9px;
         letter-spacing: 1px;
     }
-
-
-    /* HOMEPAGE */
 
     .album-hero {
         width: 100%;
@@ -1454,165 +1141,7 @@ body.ticket-page {
         margin: 60px auto;
     }
 
-    .story-intro,
-    .story-description,
-    .artist-statement {
-        width: 100%;
-        box-sizing: border-box;
-        margin-bottom: 50px;
-    }
-
-    .universe-story p,
-    .artist-statement blockquote {
-        font-size: 14px;
-        line-height: 1.8;
-    }
-
-
-    /* MEET SYLVIA */
-
-    .eon-portrait-scene {
-        width: 100%;
-        max-width: 100%;
-        height: 380px;
-        overflow: visible;
-    }
-
-    .artist-portrait {
-        width: 180px;
-        height: 240px;
-    }
-
-    .orbit-text {
-        width: 280px;
-        height: 280px;
-    }
-
-    .memory-section {
-        width: 90%;
-        margin: 70px auto;
-    }
-
-    .memory-gallery {
-        grid-template-columns: 1fr;
-        max-width: 340px;
-        margin: 0 auto;
-        gap: 40px;
-    }
-
-    .memory-card {
-        width: 100%;
-        box-sizing: border-box;
-        transform: none;
-    }
-
-
-    /* TICKET PAGE */
-
-    .tour-intro {
-        padding: 35px 15px 15px;
-    }
-
-    .tour-flyer {
-        width: 100%;
-        max-width: 400px;
-    }
-
-    .venue-section {
-        padding: 50px 0 80px;
-    }
-
-    .venue-section h1 {
-        font-size: 28px;
-        letter-spacing: 3px;
-        padding: 0 15px;
-    }
-
-    .main {
-        height: 450px;
-        padding: 20px 0;
-        overflow-x: auto;
-        overflow-y: hidden;
-
-        scroll-snap-type: x mandatory;
-        -webkit-overflow-scrolling: touch;
-    }
-
-    .mainBoxes {
-        gap: 18px;
-        padding: 0 20px;
-    }
-
-    .photoBox {
-        flex: 0 0 260px;
-        width: 260px;
-        height: 390px;
-
-        scroll-snap-align: center;
-    }
-
-    /* Keep venue information visible on phones */
-    .venue-info {
-        opacity: 1;
-        padding: 20px 12px;
-        background: linear-gradient(
-            transparent 15%,
-            rgba(21, 21, 16, 0.9) 100%
-        );
-    }
-
-    .venue-info h2 {
-        font-size: 20px;
-    }
-
-    .venue-info p {
-        font-size: 9px;
-    }
-
-
-    /* TICKET POPUP */
-
-    .ticket-modal {
-        padding: 15px;
-        box-sizing: border-box;
-    }
-
-    .ticket-popup {
-        width: 100%;
-        max-width: 100%;
-        max-height: 90vh;
-        overflow-y: auto;
-        padding: 45px 20px 25px;
-        box-sizing: border-box;
-    }
-
-    .ticket-popup h2 {
-        font-size: 25px;
-        letter-spacing: 3px;
-    }
-
-    .ticket-popup input,
-    .ticket-popup select {
-        width: 100%;
-        max-width: 100%;
-        box-sizing: border-box;
-    }
-
-    .payment-row {
-        display: flex;
-        gap: 12px;
-    }
-
-    .payment-row > div {
-        flex: 1;
-        min-width: 0;
-    }
-
-
-    /* SHORT FILM PAGE */
-
-    .film-screening {
-        width: 92%;
+            width: 92%;
         margin: 60px auto;
     }
 
@@ -1633,8 +1162,6 @@ body.ticket-page {
         max-height: none;
     }
 
-    /* Short film forms */
-
     .shortfilm-page form {
         width: 100%;
         max-width: 100%;
@@ -1648,9 +1175,6 @@ body.ticket-page {
         max-width: 100%;
         box-sizing: border-box;
     }
-
-
-    /* THANK YOU POPUP */
 
     .message-modal {
         padding: 15px;
@@ -1669,9 +1193,6 @@ body.ticket-page {
     }
 
 }
-
-
-/* EXTRA SMALL PHONES */
 
 @media (max-width: 380px) {
 
@@ -1699,9 +1220,6 @@ body.ticket-page {
 
 }
 
-
-/* NAVIGATION VISIBILITY FIX */
-
 .top-nav {
     position: relative;
     z-index: 1000;
@@ -1716,8 +1234,6 @@ body.ticket-page {
     z-index: 1001;
 }
 
-/* MOBILE NAVIGATION */
-
 @media (max-width: 768px) {
 
     .top-nav {
@@ -1725,10 +1241,8 @@ body.ticket-page {
         flex-direction: column;
         align-items: center;
         justify-content: center;
-
         padding: 20px 12px;
         gap: 18px;
-
         height: auto;
         min-height: 0;
     }
@@ -1737,10 +1251,8 @@ body.ticket-page {
         display: flex;
         flex-direction: row;
         flex-wrap: wrap;
-
         justify-content: center;
         align-items: center;
-
         width: 100%;
         gap: 12px 16px;
     }
@@ -1748,12 +1260,7 @@ body.ticket-page {
     .top-nav nav a {
         display: inline-block;
         white-space: nowrap;
-
         font-size: 9px;
         letter-spacing: 1px;
         padding: 5px 0;
     }
-
-}
-
-
