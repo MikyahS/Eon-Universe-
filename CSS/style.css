@@ -1277,3 +1277,89 @@ body.ticket-page {
 }
 
 
+/* SHORT FILM THANK YOU POPUP */
+
+.message-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+
+    background: rgba(10, 10, 8, 0.85);
+
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.message-modal.active {
+    display: flex;
+}
+
+.message-popup {
+    position: relative;
+    width: 100%;
+    max-width: 500px;
+
+    padding: 60px 35px;
+    box-sizing: border-box;
+
+    text-align: center;
+
+    background: rgba(21, 21, 16, 0.95);
+    border: 1px solid rgba(160, 160, 128, 0.4);
+    box-shadow: 0 0 50px rgba(0, 0, 0, 0.5);
+}
+
+.message-popup h2 {
+    color: #C0C0A0;
+    font-family: Georgia, serif;
+    font-size: 40px;
+    font-weight: normal;
+    letter-spacing: 5px;
+    margin: 25px 0;
+}
+
+.message-popup p:not(.film-label) {
+    color: #A0A080;
+    font-family: Georgia, serif;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.message-close {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+
+    background: transparent;
+    border: none;
+
+    color: #C0C0A0;
+    font-size: 30px;
+    cursor: pointer;
+}
+
+#messageDone {
+    margin-top: 25px;
+    padding: 14px 25px;
+
+    background: transparent;
+    border: 1px solid #647586;
+
+    color: #C0C0A0;
+    font-size: 10px;
+    letter-spacing: 3px;
+
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#messageDone:hover {
+    background: #647586;
+    color: #151510;
+}
+
+
