@@ -1,110 +1,68 @@
+
 document.addEventListener("DOMContentLoaded", function () {
 
     // =====================================
-    // VENUE CAROUSEL
+    // HORIZONTAL DESTINATION CAROUSEL
     // =====================================
 
-    const venueCards = document.querySelectorAll(".photoBox");
-    const columns = [[], [], []];
-    const columnTweens = [[], [], []];
+    const carousel = document.querySelector(".main");
 
-    // Arrange venues into three columns
-    venueCards.forEach((card, index) => {
-        columns[index % 3].push(card);
-    });
+    if (carousel) {
 
-    // Start carousel
-    if (window.gsap && venueCards.length) {
+        // Trackpad and mouse wheel scrolling
+        carousel.addEventListener("wheel", function (event) {
 
-        columns.forEach((cards, columnIndex) => {
+            // Convert vertical mouse wheel movement
+            // into horizontal carousel movement.
+            if (Math.abs(event.deltaY) > Math.abs(event.deltaX)) {
+                event.preventDefault();
+                carousel.scrollLeft += event.deltaY;
+            }
 
-            const columnPositions = [-210, 0, 210];
-            const speed = [28, 36, 44][columnIndex];
-            const spacing = 420;
-            const cycle = spacing * cards.length;
+        }, { passive: false });
 
-            cards.forEach((card, index) => {
 
-                gsap.set(card, {
-                    position: "absolute",
-                    left: "50%",
-                    top: 0,
-                    x: columnPositions[columnIndex],
-                    xPercent: -50,
-                    y: index * spacing,
-                    width: 460,
-                    height: 760,
-                    scale: 0.5,
-                    zIndex: 1,
-                    opacity: 1
-                });
+        // Mouse dragging
+        let isDragging = false;
+        let startX = 0;
+        let startingScroll = 0;
 
-                const movement = gsap.to(card, {
-                    y: `+=${cycle}`,
-                    duration: speed,
-                    ease: "none",
-                    repeat: -1,
-                    modifiers: {
-                        y: gsap.utils.unitize(value => {
-                            const position = parseFloat(value);
-                            return ((position % cycle) + cycle) % cycle;
-                        })
-                    }
-                });
+        carousel.addEventListener("pointerdown", function (event) {
 
-                columnTweens[columnIndex].push(movement);
-            });
+            if (event.pointerType !== "mouse") return;
+            if (event.target.closest("button")) return;
+
+            isDragging = true;
+            startX = event.clientX;
+            startingScroll = carousel.scrollLeft;
+
+            carousel.style.cursor = "grabbing";
+
         });
 
-        // Pause column and enlarge card on hover
-        venueCards.forEach(card => {
+        carousel.addEventListener("pointermove", function (event) {
 
-            card.addEventListener("mouseenter", function () {
+            if (!isDragging) return;
 
-                const column = columns.findIndex(cards =>
-                    cards.includes(card)
-                );
+            const distance = event.clientX - startX;
 
-                columnTweens[column].forEach(tween => tween.pause());
+            carousel.scrollLeft = startingScroll - distance;
 
-                gsap.to(venueCards, {
-                    opacity: 0.3,
-                    duration: 0.3
-                });
-
-                gsap.to(card, {
-                    scale: 0.65,
-                    opacity: 1,
-                    zIndex: 100,
-                    duration: 0.4
-                });
-            });
-
-            card.addEventListener("mouseleave", function () {
-
-                const column = columns.findIndex(cards =>
-                    cards.includes(card)
-                );
-
-                columnTweens[column].forEach(tween => tween.resume());
-
-                gsap.to(card, {
-                    scale: 0.5,
-                    zIndex: 1,
-                    duration: 0.4
-                });
-
-                gsap.to(venueCards, {
-                    opacity: 1,
-                    duration: 0.4
-                });
-            });
         });
+
+        function stopDragging() {
+            isDragging = false;
+            carousel.style.cursor = "grab";
+        }
+
+        carousel.addEventListener("pointerup", stopDragging);
+        carousel.addEventListener("pointercancel", stopDragging);
+        carousel.addEventListener("pointerleave", stopDragging);
     }
 
 
     // =====================================
-    // TICKET POPUP
+    // TICKET POPUP ELEMENTS
     // =====================================
 
     const ticketModal = document.getElementById("ticketModal");
@@ -122,7 +80,10 @@ document.addEventListener("DOMContentLoaded", function () {
     const finishCheckout = document.getElementById("finishCheckout");
 
 
-    // Reset popup to the first screen
+    // =====================================
+    // RESET CHECKOUT
+    // =====================================
+
     function resetCheckout() {
 
         if (reservationScreen) {
@@ -140,10 +101,19 @@ document.addEventListener("DOMContentLoaded", function () {
         if (paymentForm) {
             paymentForm.reset();
         }
+
+        const seatNumber = document.getElementById("seatNumber");
+
+        if (seatNumber) {
+            seatNumber.value = "";
+        }
     }
 
 
-    // Open popup when BUY A TICKET is clicked
+    // =====================================
+    // OPEN TICKET POPUP
+    // =====================================
+
     document.addEventListener("click", function (event) {
 
         const button = event.target.closest(".buy-ticket");
@@ -157,11 +127,16 @@ document.addEventListener("DOMContentLoaded", function () {
 
         if (!card) return;
 
-        selectedVenue.textContent =
-            card.querySelector("h2").textContent;
+        const venueName = card.querySelector("h2");
+        const cityName = card.querySelector(".venue-info p");
 
-        selectedCity.textContent =
-            card.querySelector(".venue-info p").textContent;
+        if (selectedVenue && venueName) {
+            selectedVenue.textContent = venueName.textContent;
+        }
+
+        if (selectedCity && cityName) {
+            selectedCity.textContent = cityName.textContent;
+        }
 
         resetCheckout();
 
@@ -170,7 +145,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     // =====================================
-    // MOVE TO PAYMENT SCREEN
+    // CONTINUE TO PURCHASE
     // =====================================
 
     if (purchaseButton) {
@@ -178,20 +153,34 @@ document.addEventListener("DOMContentLoaded", function () {
         purchaseButton.addEventListener("click", function () {
 
             const quantity = document.getElementById("ticketQuantity");
+            const seatNumber = document.getElementById("seatNumber");
 
             if (!quantity || !quantity.value) {
                 alert("Please select your ticket quantity.");
                 return;
             }
 
-            document.getElementById("paymentVenue").textContent =
-                selectedVenue.textContent;
+            if (!seatNumber || !seatNumber.value.trim()) {
+                alert("Please enter your seat number.");
+                return;
+            }
 
-            document.getElementById("paymentCity").textContent =
-                selectedCity.textContent;
+            const paymentVenue = document.getElementById("paymentVenue");
+            const paymentCity = document.getElementById("paymentCity");
+            const paymentQuantity = document.getElementById("paymentQuantity");
 
-            document.getElementById("paymentQuantity").textContent =
-                "QUANTITY: " + quantity.value;
+            if (paymentVenue) {
+                paymentVenue.textContent = selectedVenue.textContent;
+            }
+
+            if (paymentCity) {
+                paymentCity.textContent = selectedCity.textContent;
+            }
+
+            if (paymentQuantity) {
+                paymentQuantity.textContent =
+                    "QUANTITY: " + quantity.value;
+            }
 
             reservationScreen.style.display = "none";
             paymentScreen.classList.add("active");
@@ -211,6 +200,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
             paymentScreen.classList.remove("active");
             paymentSuccess.classList.add("active");
+
         });
     }
 
@@ -219,29 +209,39 @@ document.addEventListener("DOMContentLoaded", function () {
     // CLOSE POPUP
     // =====================================
 
-    if (closeTicket && ticketModal) {
+    function closePopup() {
 
-        closeTicket.addEventListener("click", function () {
-            ticketModal.classList.remove("active");
-            resetCheckout();
-        });
+        if (!ticketModal) return;
+
+        ticketModal.classList.remove("active");
+        resetCheckout();
+    }
+
+    if (closeTicket) {
+        closeTicket.addEventListener("click", closePopup);
+    }
+
+    if (ticketModal) {
 
         ticketModal.addEventListener("click", function (event) {
 
             if (event.target === ticketModal) {
-                ticketModal.classList.remove("active");
-                resetCheckout();
+                closePopup();
             }
-        });
 
-        document.addEventListener("keydown", function (event) {
-
-            if (event.key === "Escape") {
-                ticketModal.classList.remove("active");
-                resetCheckout();
-            }
         });
     }
+
+
+    // Close popup with Escape key
+
+    document.addEventListener("keydown", function (event) {
+
+        if (event.key === "Escape") {
+            closePopup();
+        }
+
+    });
 
 
     // =====================================
@@ -251,10 +251,9 @@ document.addEventListener("DOMContentLoaded", function () {
     if (finishCheckout) {
 
         finishCheckout.addEventListener("click", function () {
-
-            ticketModal.classList.remove("active");
-            resetCheckout();
+            closePopup();
         });
     }
 
 });
+
